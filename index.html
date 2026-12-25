@@ -2753,15 +2753,15 @@ function paintPanel(a,to){const n=Date.now(),F=a.fins.filter(f=>f.to===to).slice
  o.classList.remove('idle');o.classList.toggle('long',(F+D).length>60);o.replaceChildren();const box=document.createElement('span');box.append(tail(F,D?120:200));
  if(D){const i=document.createElement('i');i.textContent=(F?'\n':'')+tail(D,140)+' …';box.append(i)}o.append(box);last[to]=F.split('\n').pop()||D}
 const prune=(a,till)=>{a.dr=a.dr.filter(d=>d.at>till);for(const k of['id','zh'])paintPanel(a,k)};
-async function settleSound(a,pcm,end){const job={};a.jobs.add(job);const till=end+LAG;let turns=null,unclear=false;
+async function settleSound(a,pcm,end){const job={};a.jobs.add(job);const till=end+LAG;let turns=null,unclear=false,done;const before=a.order;a.order=new Promise(z=>done=z);
  for(let k=0;k<2&&!turns&&!a.noFin;k++)try{const r=await post({fin:1,only:$('only').checked?1:0,a:await wav(pcm),...ask('','')},20000);
    if(r.turns){turns=r.turns;unclear=r.unclear}else if(r.error==='quota'||r.error==='nokey')a.noFin=true;else await new Promise(z=>setTimeout(z,r.error==='busy'?3000:300))}catch{}
  const wait=till-Date.now();if(wait>0)await new Promise(z=>setTimeout(z,wait));
- if(!turns)turns=await fromDraft(a,till);
+ if(!turns)turns=await fromDraft(a,till);await before;/* keep the order in which things were said */
  for(const t of turns){if(!t.out||!t.src)continue;const l=t.lang,to=other[l];if(l==='id'&&$('only').checked)continue;a.fins.push({to,out:t.out,at:Date.now()});add(l,t.src,t.out);
   $('c-'+l).textContent=(l==='zh'?'聽到：':'Terdengar: ')+tail(t.src,90)+(t.back?(l==='zh'?'\n對方看到的意思：':'\nArtinya bagi dia: ')+tail(t.back,90):'');if($('auto').checked)readOut(to,t.out)}
  a.jobs.delete(job);prune(a,till);for(const l of['zh','id'])if(a.line[l]&&a.line[l]<=till&&!turns.some(t=>t.lang===l)){$('c-'+l).textContent=a.said[l]||'';a.line[l]=0}
- for(const t of turns)a.said[t.lang]=$('c-'+t.lang).textContent;if(!turns.length&&unclear&&au===a){say('這句沒聽清楚，請再說一次 / Tolong ulangi');a.keep=Date.now()+4000}}
+ for(const t of turns)a.said[t.lang]=$('c-'+t.lang).textContent;done();if(!turns.length&&unclear&&au===a){say('這句沒聽清楚，請再說一次 / Tolong ulangi');a.keep=Date.now()+4000}}
 /* recogniser unavailable: polish the streamed words instead */
 async function fromDraft(a,till){const best=['zh','id'].map(l=>({l,t:a.inp.filter(x=>x.l===l&&x.to===other[l]&&x.at<=till&&x.at>(a.doneTill||0)).reduce((p,x)=>join(p,x.t),'').trim()})).sort((x,y)=>words(y.l,y.t).length-words(x.l,x.t).length)[0];a.doneTill=till;
  if(!best.t)return[];const d=a.dr.filter(x=>x.to===other[best.l]&&x.at<=till).reduce((p,x)=>join(p,x.t),'').trim();
