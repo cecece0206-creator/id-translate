@@ -6,75 +6,93 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#1d1712,#f6efe6);--soft:light-dark(#f4efe8,#29221c);--line:light-dark(#d9cfc2,#4a3f35);--red:#b9152b;--yel:#ffd21f}
+/* lagoon and paper: one deep teal, white cards, coral only for the one thing to press */
+:root{color-scheme:light dark;--bg:light-dark(#e6efed,#0c1615);--card:light-dark(#fff,#172625);--ink:light-dark(#12302f,#e8f2f0);--mute:light-dark(#4d6a68,#9db8b5);--soft:light-dark(#eff5f4,#20332f);--line:light-dark(#d3e0de,#2c4341);--teal:light-dark(#0f5553,#11504e);--coral:#d8452e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 button,input,textarea{font:inherit;color:inherit}
-button{min-height:44px;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:700;background:var(--soft)}
+button{min-height:44px;border:0;border-radius:22px;padding:8px 18px;cursor:pointer;font-weight:500;background:var(--soft)}
 button:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid #2b7bff;outline-offset:2px}
-.in{max-width:1100px;margin:auto;padding-inline:16px}
-h2{font-size:24px;line-height:1.2;margin:0 0 14px;font-weight:900}
+:focus-visible{outline:3px solid #f0a08f;outline-offset:2px}
+.in{max-width:860px;margin:auto;padding-inline:14px}
+h2{font-size:22px;line-height:1.25;margin:0 0 14px;font-weight:700}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
-.half{padding-block:16px;display:flex;min-height:43vh;min-height:43svh}
-.half>.in{width:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px}
-#p-id{background:var(--red);color:#fff}#p-zh{background:var(--yel);color:#1d1712}
-#p-id.flip{transform:rotate(180deg)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.top h1,.top b{font-size:17px;margin:0;font-weight:900}
-.top button{background:transparent;border:2px solid currentColor;font-size:14px;padding:4px 12px}
-.big{flex:1;font-size:clamp(26px,6.4vw,44px);line-height:1.25;font-weight:700;margin:0;overflow-wrap:anywhere;display:flex;align-items:center;min-height:3em;white-space:pre-wrap}
-.big.idle{opacity:.8;font-size:clamp(20px,5vw,30px);font-weight:500}
-.chk{margin:0;font-size:15px}.chk:empty{display:none}
-.row{display:flex;gap:8px;align-items:stretch}
-.row textarea{flex:1;border:0;border-radius:10px;padding:12px;height:52px;resize:none;background:#fff;color:#1d1712}
-.row textarea::placeholder{color:#6d6157;opacity:1}
-.row button{color:#fff;background:#1d1712;min-height:52px}
-.mic{display:flex;align-items:center;gap:8px}.mic svg{width:22px;height:22px;flex:none}
-.mic.on{background:#fff;color:#b9152b;animation:p 1s infinite alternate}@keyframes p{to{opacity:.65}}
-#bar{background:#1d1712;color:#fff}
-#bar .in{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;min-height:48px;padding-block:4px;font-size:15px}
-#bar label{display:flex;align-items:center;gap:8px;min-height:44px}#bar input{width:20px;height:20px;accent-color:var(--yel)}
-#msg{flex:1 1 200px}
-#conv{flex:1 1 100%;min-height:60px;font-size:20px;background:#fff;color:#1d1712;margin-block:6px 0}
-.conv #conv{background:var(--yel)}
-.half textarea:placeholder-shown~[data-go],.conv [data-go]{display:none}
-.half.live{box-shadow:inset 0 0 0 8px #fff}.half#p-zh.live{box-shadow:inset 0 0 0 8px #1d1712}
-.conv .big{cursor:pointer}
-#ext{color:var(--yel);font-weight:700;min-height:44px;display:flex;align-items:center}
-#conv{--v:0%;position:relative;overflow:hidden}#conv::after{content:'';position:absolute;left:0;bottom:0;height:8px;width:var(--v);background:#b9152b}
-.auto .mic{display:none}.auto .big{align-items:flex-end}.big.long{font-size:clamp(20px,4.9vw,34px)}.auto #conv{background:var(--yel)}
+#talk{max-width:860px;margin:auto;padding:14px 14px 0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.half{flex:1 1 0;display:flex;border-radius:28px;padding:18px 22px;min-height:200px}
+.half>.in{width:100%;max-width:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#p-id{background:var(--teal);color:#fff;padding-bottom:66px}#p-zh{background:var(--card);padding-top:18px}
+#p-id.flip{transform:rotate(180deg);padding:66px 22px 18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px}
+.top h1,.top b{font-size:15px;margin:0;font-weight:500;opacity:.8}
+.top button{font-size:14px;min-height:44px;padding:4px 16px;background:#ffffff24}#p-zh .top button{background:var(--soft)}
+.half:has(.idle) [data-say]{display:none}
+.big{flex:1;font-size:clamp(26px,6.6vw,42px);line-height:1.32;font-weight:700;margin:0;overflow-wrap:anywhere;display:flex;align-items:center;min-height:2.6em;white-space:pre-wrap}
+.big.idle{font-size:clamp(20px,5.2vw,28px);font-weight:500;opacity:.85;justify-content:center;text-align:center;text-wrap:balance}
+.big.long{font-size:clamp(20px,5vw,32px)}
+.chk{margin:0;font-size:15px;white-space:pre-line;opacity:.85}.chk:empty{display:none}
+.row{display:flex;gap:8px}
+.row textarea{flex:1;border:0;border-radius:18px;padding:13px 16px;height:52px;resize:none;background:#ffffff1f;color:#fff}
+#p-zh textarea{background:var(--soft);color:var(--ink)}
+.row textarea::placeholder{color:#cfe3e1;opacity:1}#p-zh textarea::placeholder{color:var(--mute)}
+.row button{min-height:52px;background:#fff;color:#0f5553;font-weight:700}#p-zh .row button{background:var(--teal);color:#fff}
+.mic{display:flex;align-items:center;gap:8px}.mic svg{width:20px;height:20px;flex:none}
+body:not(.typing) .row,.auto .row,.conv .row,.auto .mic,body:not(.kb) .mic,.half textarea:placeholder-shown~[data-go]{display:none}
+.auto .big:not(.idle){align-items:flex-end}.conv .big{cursor:pointer}
+.half.live{box-shadow:0 0 0 4px var(--coral)}
+
+#mid{position:relative;z-index:2;margin:-58px 0 12px;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}#mid>*{pointer-events:auto}
+#conv{--v:0;position:relative;width:124px;height:124px;border-radius:50%;padding:0;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round'%3E%3Crect x='9' y='2.5' width='6' height='11.5' rx='3' fill='white'/%3E%3Cpath d='M5 11a7 7 0 0 0 14 0M12 18v3.5'/%3E%3C/svg%3E") center/50px no-repeat;border:8px solid var(--bg);color:#fff}
+#conv::after{content:'';position:absolute;inset:0;border-radius:50%;border:3px solid var(--coral);transform:scale(calc(1.06 + var(--v)*.5));opacity:.55;transition:transform .12s;pointer-events:none}
+body:not(.auto):not(.conv) #conv::after{animation:ring 2.2s ease-out infinite}@keyframes ring{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(1.45);opacity:0}}
+.auto #conv,.conv #conv{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='6' width='12' height='12' rx='2.5' fill='white'/%3E%3C/svg%3E")}
+#conv span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#cue{margin:0;background:var(--bg);border-radius:20px;padding:0 8px;font-weight:700;font-size:20px;line-height:1.3}
+#cue small{display:block;font-size:15px;font-weight:500;color:var(--mute)}
+#msg{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:2px}
+
+#tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-block:14px}
+#tools button,#tools label,#ext{background:var(--card);border-radius:22px;min-height:44px;padding:8px 16px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px;color:inherit;cursor:pointer}
+#tools input{appearance:none;width:36px;height:22px;border-radius:11px;background:var(--line);margin:0;position:relative;cursor:pointer;flex:none}
+#tools input::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+#tools input:checked{background:var(--coral)}#tools input:checked::after{left:17px}
+#eng{flex:1 1 100%;text-align:center;font-size:14px}#ext{background:var(--teal)!important;color:#fff!important}
+.auto #type,.conv #type{display:none}
+@media(min-width:760px){.half{padding-inline:36px}}
 </style>
+<main id="talk">
 <section class="half" id="p-id" lang="id"><div class="in">
  <div class="top"><b>Bahasa Indonesia</b><button data-say="id">Putar suara</button></div>
- <p class="big idle" id="o-id" aria-live="polite">Bicara atau ketik di sini. Terjemahannya muncul di bawah.</p>
+ <p class="big idle" id="o-id" aria-live="polite">Tekan tombol merah, lalu langsung bicara.</p>
  <p class="chk" id="c-id"></p>
  <div class="row"><textarea id="t-id" aria-label="Ketik bahasa Indonesia" placeholder="Ketik di sini"></textarea><button class="mic" data-mic="id"></button><button data-go="id">Kirim</button></div>
 </div></section>
-<div id="bar"><div class="in"><button id="conv">開始即時對話 / Mulai bicara</button><span id="msg" role="status">按一次開始，之後誰講都可以，想講多久都可以</span>
- <a id="ext" href="#" target="_blank" rel="noopener" hidden>用瀏覽器開啟來說話</a>
- <button id="share" style="background:transparent;border:2px solid #fff">給同事用</button><span id="eng" hidden style="flex:1 1 100%">目前用備用翻譯，準確度較低，重要的事請再確認</span>
- <button id="cp" hidden style="background:#fff;color:#1d1712">複製網址</button>
- <label><input type="checkbox" id="auto">朗讀翻譯（唸的時候不收音）</label><label><input type="checkbox" id="flip">面對面（上半翻轉）</label></div></div>
+<div id="mid"><button id="conv" aria-labelledby="cue-t"></button>
+ <p id="cue"><span id="cue-t">按這裡開始講話<small lang="id">Tekan untuk bicara</small></span><span id="msg" role="status">按一次就好，兩個人都可以一直講</span></p></div>
 <section class="half" id="p-zh"><div class="in">
- <p class="big idle" id="o-zh" aria-live="polite">對方說的話會用中文顯示在這裡</p>
+ <p class="big idle" id="o-zh" aria-live="polite">按紅色麥克風，
+直接講話就會翻譯。</p>
  <p class="chk" id="c-zh"></p>
  <div class="row"><textarea id="t-zh" aria-label="輸入中文" placeholder="在這裡輸入中文"></textarea><button class="mic" data-mic="zh"></button><button data-go="zh">翻譯</button></div>
  <div class="top"><h1>中文</h1><button data-say="zh">朗讀</button></div>
 </div></section>
+<div id="tools"><span id="eng" hidden>目前用備用翻譯，準確度較低，重要的事請再確認</span>
+ <a id="ext" href="#" target="_blank" rel="noopener" hidden>用瀏覽器開啟來說話</a><button id="cp" hidden>複製網址</button>
+ <button id="type" aria-expanded="false">改用打字</button><button id="share">給同事掃 QR code</button>
+ <label><input type="checkbox" id="auto">唸出翻譯</label><label><input type="checkbox" id="flip">面對面翻轉</label></div>
+</main>
 
 <style>
 .sec{padding-block:36px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:-4px -4px 12px}.tabs button{flex:none}
-.tabs [aria-pressed=true]{background:var(--red);color:#fff}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:-4px -4px 12px}.tabs button{flex:none;background:var(--card)}
+.tabs [aria-pressed=true]{background:var(--teal);color:#fff}
 #ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
-#ph button{text-align:start;padding:12px 14px;font-weight:700;line-height:1.4}
-#ph small{display:block;font-size:15px;font-weight:400;margin-top:3px}
+#ph button{text-align:start;padding:14px 18px;font-weight:700;line-height:1.4;background:var(--card);border-radius:18px}
+#ph small{display:block;font-size:15px;font-weight:400;margin-top:3px;color:var(--mute)}
 </style>
 <section class="sec"><div class="in"><h2>常用句，點了馬上顯示</h2><div class="tabs" id="tabs"></div><div id="ph"></div></div></section>
 
@@ -84,12 +102,12 @@ h2{font-size:24px;line-height:1.2;margin:0 0 14px;font-weight:900}
 #log p{margin:0;overflow-wrap:anywhere}#log .t{font-weight:700;font-size:18px}
 .hd{display:flex;justify-content:space-between;align-items:start;gap:12px}
 </style>
-<section class="sec" style="background:var(--soft)"><div class="in"><div class="hd"><h2>對話記錄</h2><button id="clr" style="background:var(--bg)">全部清除</button></div><p id="none">還沒有對話。記錄只存在這台裝置的瀏覽器裡。</p><ul id="log"></ul></div></section>
+<section class="sec" style="background:var(--card)"><div class="in"><div class="hd"><h2>對話記錄</h2><button id="clr">全部清除</button></div><p id="none">還沒有對話。記錄只存在這台裝置的瀏覽器裡。</p><ul id="log"></ul></div></section>
 
 <style>
 .set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
 .set label{font-weight:700;display:block}
-.set input,.set textarea{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;font-weight:400}
+.set input,.set textarea{width:100%;margin-top:6px;border:0;border-radius:18px;background:var(--card);padding:12px;font-weight:400}
 .set textarea{height:260px}
 .set p{margin:8px 0 0}
 </style>
@@ -2397,7 +2415,7 @@ var qrcode = function() {
     return qrcode;
 }));
 </script>
-<style>dialog{border:0;border-radius:16px;padding:24px;max-width:min(92vw,360px);background:#fff;color:#1d1712;text-align:center}dialog::backdrop{background:#000a}#qr svg{width:240px;height:240px}#qr{min-height:240px;display:grid;place-items:center}#url{font-size:13px;overflow-wrap:anywhere;user-select:all}dialog button{background:#eee}</style>
+<style>dialog{border:0;border-radius:28px;padding:28px 24px;max-width:min(92vw,360px);background:#fff;color:#12302f;text-align:center}dialog::backdrop{background:#000a}#qr svg{width:240px;height:240px}#qr{min-height:240px;display:grid;place-items:center}#url{font-size:13px;overflow-wrap:anywhere;user-select:all}dialog button{background:#e6efed}#dcopy{background:#0f5553;color:#fff}</style>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt">用手機相機掃描<br>Pindai dengan kamera</h2><div id="qr"></div><p id="url"></p><p>只給自己公司的人。拿到連結的人都能用你的翻譯額度。</p><button id="dcopy">複製連結</button> <button id="dc">關閉</button></dialog>
 <script>{
 const $=i=>document.getElementById(i), q=(s,f)=>document.querySelectorAll(s).forEach(f), other={zh:'id',id:'zh'}, tag={zh:'zh-TW',id:'id-ID'};
@@ -2519,6 +2537,7 @@ const P={
 '受傷和不舒服':['zh',['你有受傷嗎？','Kamu terluka?'],['哪裡痛？用手指給我看。','Sakit di mana? Tunjuk dengan jari.'],['不要動，我叫救護車。','Jangan bergerak. Saya panggil ambulans.'],['我帶你去看醫生。','Saya antar kamu ke dokter.']],
 'Untuk pekerja（移工用）':['id',['我還沒聽懂，請慢慢再說一次。','Saya belum mengerti. Tolong ulangi pelan-pelan.'],['請示範給我看。','Tolong tunjukkan caranya.'],['做完了，接下來做什麼？','Sudah selesai. Selanjutnya apa?'],['這個工具壞了。','Alat ini rusak.'],['材料用完了。','Bahannya habis.'],['這裡很危險。','Di sini berbahaya.'],['救命！有人受傷了！','Tolong! Ada yang terluka!'],['我身體不舒服。','Saya tidak enak badan.'],['我可以休息一下嗎？','Boleh istirahat sebentar?'],['我可以去廁所嗎？','Boleh saya ke toilet?'],['我明天想請假。','Saya mau izin tidak masuk besok.'],['我想問薪水的事。','Saya mau tanya soal gaji.'],['請幫我聯絡仲介。','Tolong hubungi agensi saya.']]};
 let log=ls.get('log',[]), sample=null, tts=null, ready=false, ctl=null, rec=null, au=null, noAuto=false, noLive=false, conv=false, cid=0, tab=Object.keys(P)[0], last={zh:'',id:''};
+const cue=on=>$('cue-t').innerHTML=on?'講完了，按這裡停止<small lang="id">Tekan untuk berhenti</small>':'按這裡開始講話<small lang="id">Tekan untuk bicara</small>';
 const clean=t=>t.trim().replace(/^(譯文|翻譯|Terjemahan)\s*[:：]?\s*\n?/i,'').trim();
 const say=m=>$('msg').textContent=m;
 const show=(l,t)=>{const o=$('o-'+l);o.textContent=t;o.classList.remove('idle');last[l]=t};
@@ -2554,7 +2573,7 @@ async function go(l){const t=$('t-'+l).value.trim();if(!t)return void $('t-'+l).
 function add(l,s,t){log.unshift({l,s,t});log=log.slice(0,60);ls.set('log',log);draw()}
 function draw(){$('none').hidden=!!log.length;$('clr').hidden=!log.length;$('log').replaceChildren(...log.map(x=>{const li=document.createElement('li'),d=document.createElement('div'),b=document.createElement('button');
  for(const [c,v] of [['s',x.s],['t',x.t]]){const p=document.createElement('p');p.className=c;p.textContent=v;d.append(p)}
- b.textContent='再顯示';b.style.background='var(--bg)';b.onclick=()=>{q('.chk',e=>e.textContent='');show(other[x.l],x.t);scrollTo(0,0);aloud(other[x.l],x.t,other[x.l])};li.append(d,b);return li}))}
+ b.textContent='再顯示';b.onclick=()=>{q('.chk',e=>e.textContent='');show(other[x.l],x.t);scrollTo(0,0);aloud(other[x.l],x.t,other[x.l])};li.append(d,b);return li}))}
 
 /* speech in */
 const SR=self.SpeechRecognition||self.webkitSpeechRecognition, ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
@@ -2565,7 +2584,7 @@ let dict, useDict=/Electron|Claude\//i.test(navigator.userAgent)||!SR;
 /* third way: the phone keyboard's own microphone key, then translate by itself after a pause */
 const kb={}, phone=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
 let armed='',kt=0;
-const gone=(l,m)=>{kb[l]=1;$('ext').hidden=false;$('cp').hidden=!phone;$('conv').hidden=true;say(m)};
+const gone=(l,m)=>{kb[l]=1;document.body.classList.add('typing','kb');$('ext').hidden=false;$('cp').hidden=!phone;$('mid').hidden=true;say(m)};
 const noMic=()=>{for(const l of['zh','id'])gone(l,phone?'這裡不能收音。請允許麥克風，或按「複製網址」改用 Safari 或 Chrome 開啟 / Buka di Chrome atau Safari, lalu izinkan mikrofon':'這個視窗不能收音，請按右邊連結改用 Chrome 或 Edge；或按「說話」後用鍵盤語音輸入（Windows 按 Win+H）')};
 function byKey(l){const T=$('t-'+l);armed=l;T.value='';T.focus();say(l==='zh'?(phone?'按鍵盤上的麥克風說中文，說完停兩秒就會翻譯':'Windows 按 Win+H 說中文，說完停兩秒就會翻譯'):'Pakai keyboard Indonesia, tekan mikrofon, lalu bicara. Berhenti 2 detik untuk diterjemahkan.（鍵盤要切到印尼文）')}
 for(const l of['zh','id']){const T=$('t-'+l);T.addEventListener('input',()=>{clearTimeout(kt);if(armed===l)kt=setTimeout(()=>{if(armed!==l||!T.value.trim())return;armed='';T.blur();setTimeout(()=>go(l),150)},2000)});T.addEventListener('blur',()=>{if(!T.value.trim()&&armed===l)armed=''})}
@@ -2578,8 +2597,8 @@ function listen(b){const l=b.dataset.mic;
 /* hands-free conversation: listen, translate, read aloud, then listen to the other person */
 const live=l=>{for(const k of['zh','id']){$('p-'+k).classList.toggle('live',k===l);face(document.querySelector('[data-mic='+k+']'),k===l)}};
 const halt=()=>{cid++;ctl?.abort();ctl=null;const x=rec;rec=null;try{x?.kill?.()}catch{}try{SS?.cancel();tts?.stop()?.catch?.(()=>{})}catch{}live('');return cid};
-const paint=()=>{document.body.classList.toggle('conv',conv);$('conv').textContent=conv?'停止對話 / Selesai':'開始即時對話 / Mulai bicara'};
-function stopConv(m='對話已停止。要繼續請按開始'){conv=false;halt();paint();say(m)}
+const paint=()=>{document.body.classList.toggle('conv',conv);cue(conv)};
+function stopConv(m='對話已停止。要繼續請按紅色麥克風'){conv=false;halt();paint();say(m)}
 function startConv(l){if(kb[l])return noMic();if(useDict){noMic();return}
  if(!sample)return say(ready?'還沒連上翻譯後台，請用完整連結或 QR code 開啟 / Buka lewat kode QR dari atasan':'翻譯正在連線，請過幾秒再按');
  ls.set('try',Date.now());conv=true;paint();prime();turn(l)}
@@ -2592,7 +2611,7 @@ function turn(l,empty=0){const id=halt(),T=$('t-'+l),r=new SR();let err='',timer
  r.onend=async()=>{clearTimeout(timer);if(id!==cid)return;rec=null;
   if(/not-allowed|service-not-allowed|audio-capture/.test(err)){conv=false;live('');paint();if(dict&&!phone){useDict=true;return say('請改按「說話」或「Bicara」')}return noMic()}
   if(!heard){if(err==='network'&&empty>2)return stopConv('收音連線不穩，請檢查網路後再按開始');
-   if(empty>25)return stopConv('很久沒有人說話，已先停止。要繼續請按開始');
+   if(empty>25)return stopConv('很久沒有人說話，已先停止。要繼續請按紅色麥克風');
    return setTimeout(()=>{if(id===cid)turn(l,empty+1)},250)}
   live('');const res=await go(l);if(id!==cid)return;
   if(res==='ok')return turn(other[l]);
@@ -2638,6 +2657,8 @@ q('.mic',b=>{face(b,false);b.onclick=()=>listen(b)});
 for(const l of['zh','id'])$('t-'+l).onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();go(l)}};
 $('clr').onclick=()=>{const b=$('clr');if(b.dataset.a){log=[];ls.set('log',log);draw();b.textContent='全部清除';delete b.dataset.a}else{b.dataset.a=1;b.textContent='再按一次確定清除';setTimeout(()=>{b.textContent='全部清除';delete b.dataset.a},4000)}};
 draw();phrases();
+const typing=on=>{document.body.classList.toggle('typing',on);$('type').setAttribute('aria-expanded',on);$('type').textContent=on?'收起打字':'改用打字'};
+$('type').onclick=()=>typing(!document.body.classList.contains('typing'));if($('t-zh').value||$('t-id').value)typing(true);
 $('conv').onclick=()=>au?autoStop():conv?stopConv():noAuto?startConv('zh'):autoStart();
 for(const l of['zh','id'])$('o-'+l).onclick=()=>{if(conv)turn(l)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(conv)stopConv();if(au)autoStop()}});
@@ -2675,7 +2696,7 @@ async function autoStart(){
  if(!key)return say('還沒連上翻譯後台，請用完整連結或 QR code 開啟 / Buka lewat kode QR dari atasan');
  if(!navigator.mediaDevices?.getUserMedia)return noMic();
  const a=au={live:!noLive,ws:{},out:{},wait:[],parts:[],pre:[],seg:null,len:0,quiet:0,voiced:0,floor:.01,mute:0,busy:false,fails:0,tries:0,last:{},cur:{},all:[],heardAt:Date.now(),run:{l:'',t:[],at:0},read:Promise.resolve()};
- document.body.classList.add('auto');$('conv').textContent='停止對話 / Selesai';say('正在開麥克風…');
+ document.body.classList.add('auto');cue(1);say('正在開麥克風…');
  const C=self.AudioContext||self.webkitAudioContext;a.ctx=new C();a.ctx.resume();prime();
  if(a.live)connect(a);else post({warm:1}).catch(()=>{});
  try{a.st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}})}
@@ -2735,12 +2756,12 @@ async function finish(a,u){const l=u.l,to=other[l],src=(u.s[to]||u.s[l]).trim(),
  const t=(u.fin||u.out).trim();if(!t){if(au===a)say('有一句沒翻到，請再說一次 / Tolong ulangi');return}
  if(au===a||!au)paintPanel(a,to);add(l,src,t);if($('auto').checked)readOut(to,t)}
 function settle(a){if(au!==a||!a.live)return;const n=Date.now();for(const k of['id','zh']){const u=a.cur[k];if(u&&n-u.at>1600)close(a,u)}
- if(n-a.heardAt>300000)autoStop('五分鐘沒有人說話，已先停止。要繼續請按開始')}
-function autoStop(m='對話已停止。要繼續請按開始'){const a=au;if(!a)return;if(a.live)for(const k of['id','zh']){if(a.cur[k])close(a,a.cur[k])}else cut(a);au=null;clearInterval(a.tick);for(const w of Object.values(a.ws))try{w.onclose=null;w.close()}catch{}
+ if(n-a.heardAt>300000)autoStop('五分鐘沒有人說話，已先停止。要繼續請按紅色麥克風')}
+function autoStop(m='對話已停止。要繼續請按紅色麥克風'){const a=au;if(!a)return;if(a.live)for(const k of['id','zh']){if(a.cur[k])close(a,a.cur[k])}else cut(a);au=null;clearInterval(a.tick);for(const w of Object.values(a.ws))try{w.onclose=null;w.close()}catch{}
  try{a.node?.disconnect();a.src0?.disconnect();a.st?.getTracks().forEach(t=>t.stop());a.ctx?.close();a.lock?.release()}catch{}
- document.body.classList.remove('auto');$('conv').style.removeProperty('--v');$('conv').textContent='開始即時對話 / Mulai bicara';say(m)}
+ document.body.classList.remove('auto');$('conv').style.removeProperty('--v');cue(0);say(m)}
 function feed(a,x,rate){const dt=x.length/rate;let q=0;for(const v of x)q+=v*v;const rms=Math.sqrt(q/x.length);
- $('conv').style.setProperty('--v',Math.min(100,rms*600)+'%');
+ $('conv').style.setProperty('--v',Math.min(1,rms*6).toFixed(2));
  const k=rate/RATE,out=new Int16Array(Math.floor(x.length/k));for(let i=0;i<out.length;i++){let s=0,n=0;for(let j=Math.floor(i*k);j<Math.max(Math.floor(i*k)+1,(i+1)*k)&&j<x.length;j++){s+=x[j];n++}out[i]=Math.max(-1,Math.min(1,s/n))*32767}
  if(a.live){if(a.mute)out.fill(0);if(a.open)send(a,out);else{a.wait.push(out);if(a.wait.length>120)a.wait.shift()}return}
  if(a.mute){a.seg=null;a.pre=[];return}
@@ -2771,5 +2792,4 @@ use('tts').then(t=>tts=t);
 use('permissions').then(async p=>{try{if(await p?.state('speech')==='unavailable'&&phone)noMic()}catch{}});
 use('dictation').then(d=>{dict=d;if(!d&&useDict)noMic()});
 }</script>
-<style>.chk{white-space:pre-line}</style>
 </body></html>
