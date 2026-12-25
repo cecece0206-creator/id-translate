@@ -25,15 +25,15 @@ h2{font-size:22px;line-height:1.25;margin:0 0 14px;font-weight:700}
 #talk{max-width:860px;margin:auto;padding:14px 14px 0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .half{flex:1 0 auto;display:flex;border-radius:28px;padding:18px 22px;min-height:200px}
 .half>.in{width:100%;max-width:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-#p-id{background:var(--teal);color:#fff;padding-bottom:72px}#p-zh{background:var(--card);padding-top:18px}
-#p-id.flip{transform:rotate(180deg);padding:72px 22px 18px}
+#p-id{background:var(--teal);color:#fff;padding-bottom:64px}#p-zh{background:var(--card);padding-top:64px}
+#p-id.flip{transform:rotate(180deg);padding:64px 22px 18px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px}
 .top h1,.top b{font-size:15px;margin:0;font-weight:500;opacity:.8}
 .top button{font-size:14px;min-height:44px;padding:4px 16px;background:#ffffff24}#p-zh .top button{background:var(--soft)}
 .half:has(.idle) [data-say]{display:none}
-.big{flex:1;font-size:clamp(26px,6.6vw,42px);line-height:1.32;font-weight:700;margin:0;overflow-wrap:anywhere;display:flex;align-items:center;min-height:2.6em;white-space:pre-wrap}
+.big{flex:1;font-size:clamp(28px,7.6vw,44px);line-height:1.32;font-weight:700;margin:0;overflow-wrap:anywhere;display:flex;align-items:center;min-height:2.6em;white-space:pre-wrap}
 .big.idle{font-size:clamp(20px,5.2vw,28px);font-weight:500;opacity:.85;justify-content:center;text-align:center;text-wrap:balance}
-.big.long{font-size:clamp(20px,5vw,32px)}
+.big.long{font-size:clamp(22px,6vw,34px)}
 .big i{font-style:normal;opacity:.5;font-weight:500}
 .chk{margin:0;font-size:15px;white-space:pre-line;opacity:.85}.chk:empty{display:none}
 .row{display:flex;gap:8px}
@@ -46,27 +46,26 @@ body:not(.typing) .row,.auto .row,.conv .row,.auto .mic,body:not(.kb) .mic,.half
 .auto .big:not(.idle){align-items:flex-end}.conv .big{cursor:pointer}
 .half.live{box-shadow:0 0 0 4px var(--coral)}
 
-#mid{position:relative;z-index:2;margin:-58px 0 12px;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}#mid>*{pointer-events:auto}
-#conv{--v:0;position:relative;width:124px;height:124px;border-radius:50%;padding:0;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round'%3E%3Crect x='9' y='2.5' width='6' height='11.5' rx='3' fill='white'/%3E%3Cpath d='M5 11a7 7 0 0 0 14 0M12 18v3.5'/%3E%3C/svg%3E") center/50px no-repeat;border:8px solid var(--bg);color:#fff}
+#mid{position:relative;z-index:2;margin:-50px 0;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}#mid>*{pointer-events:auto}
+#conv{--v:0;position:relative;width:112px;height:112px;border-radius:50%;padding:0;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round'%3E%3Crect x='9' y='2.5' width='6' height='11.5' rx='3' fill='white'/%3E%3Cpath d='M5 11a7 7 0 0 0 14 0M12 18v3.5'/%3E%3C/svg%3E") center/46px no-repeat;border:8px solid var(--bg);color:#fff}
 #conv::after{content:'';position:absolute;inset:0;border-radius:50%;border:3px solid var(--coral);transform:scale(calc(1.06 + var(--v)*.5));opacity:.55;transition:transform .12s;pointer-events:none}
 body:not(.auto):not(.conv) #conv::after{animation:ring 2.2s ease-out infinite}@keyframes ring{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(1.45);opacity:0}}
 .auto #conv,.conv #conv{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='6' width='12' height='12' rx='2.5' fill='white'/%3E%3C/svg%3E")}
 #conv span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#cue{margin:0;background:var(--bg);border-radius:20px;padding:0 8px;font-weight:700;font-size:20px;line-height:1.3}
-#cue small{display:block;font-size:15px;font-weight:500;color:var(--mute)}
-#msg{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:2px}
+#cue{margin:0;position:absolute;top:100%;width:max-content;max-width:calc(100vw - 48px)}#cue-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#msg{display:none;background:var(--ink);color:var(--bg);border-radius:20px;padding:8px 18px;font-size:15px;line-height:1.4}#msg.on{display:block}
 
-#tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-block:14px}
-#tools button,#tools label,#ext{background:var(--card);border-radius:22px;min-height:44px;padding:8px 16px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px;color:inherit;cursor:pointer}
+#tools{display:flex;gap:6px;padding:10px 14px 12px;margin-inline:-14px;overflow-x:auto;scrollbar-width:none}#tools::-webkit-scrollbar{display:none}#tools>:first-child{margin-left:auto}#tools>:last-child{margin-right:auto}
+#tools button,#tools label,#ext{background:var(--card);border-radius:22px;min-height:44px;padding:8px 12px;font-size:14px;font-weight:500;flex:none;white-space:nowrap;display:flex;align-items:center;gap:8px;color:inherit;cursor:pointer}
 #tools input{appearance:none;width:36px;height:22px;border-radius:11px;background:var(--line);margin:0;position:relative;cursor:pointer;flex:none}
 #tools input::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
 #tools input:checked{background:var(--coral)}#tools input:checked::after{left:17px}
-#eng{flex:1 1 100%;text-align:center;font-size:14px}#ext{background:var(--teal)!important;color:#fff!important}
+#eng{flex:none;align-self:center;font-size:14px}#ext{background:var(--teal)!important;color:#fff!important}
 .auto #type,.conv #type{display:none}
 @media(min-width:760px){.half{padding-inline:36px}}
 /* a tablet or laptop lying flat: the two people side by side, the button between them */
 @media(min-width:900px) and (max-height:860px){#talk{max-width:1240px;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) 190px minmax(0,1fr);column-gap:10px}
-.half{padding:24px 30px;overflow-y:auto}#p-id,#p-id.flip{padding:24px 30px}#p-zh>.in{flex-direction:column}#p-zh .top{order:-1}#mid{margin:0;align-self:center}#tools{grid-column:1/-1}.auto .big:not(.idle){align-items:center}}
+.half{padding:24px 30px;overflow-y:auto}#p-id,#p-id.flip{padding:24px 30px}#p-zh>.in{flex-direction:column}#p-zh .top{order:-1}#mid{margin:0;align-self:center}#p-zh{padding-top:24px}#cue{max-width:180px}#tools{grid-column:1/-1}.auto .big:not(.idle){align-items:center}}
 </style>
 <main id="talk">
 <section class="half" id="p-id" lang="id"><div class="in">
@@ -76,7 +75,7 @@ body:not(.auto):not(.conv) #conv::after{animation:ring 2.2s ease-out infinite}@k
  <div class="row"><textarea id="t-id" aria-label="Ketik bahasa Indonesia" placeholder="Ketik di sini"></textarea><button class="mic" data-mic="id"></button><button data-go="id">Kirim</button></div>
 </div></section>
 <div id="mid"><button id="conv" aria-labelledby="cue-t"></button>
- <p id="cue"><span id="cue-t">按這裡開始講話<small lang="id">Tekan untuk bicara</small></span><span id="msg" role="status">按一次就好，兩個人都可以一直講</span></p></div>
+ <p id="cue"><span id="cue-t">按這裡開始講話<small lang="id">Tekan untuk bicara</small></span><span id="msg" role="status"></span></p></div>
 <section class="half" id="p-zh"><div class="in">
  <p class="big idle" id="o-zh" aria-live="polite">按紅色麥克風，
 直接講話就會翻譯。</p>
@@ -86,8 +85,8 @@ body:not(.auto):not(.conv) #conv::after{animation:ring 2.2s ease-out infinite}@k
 </div></section>
 <div id="tools"><span id="eng" hidden>目前用備用翻譯，準確度較低，重要的事請再確認</span>
  <a id="ext" href="#" target="_blank" rel="noopener" hidden>用瀏覽器開啟來說話</a><button id="cp" hidden>複製網址</button>
- <button id="type" aria-expanded="false">改用打字</button><button id="share">給同事掃 QR code</button>
- <label><input type="checkbox" id="auto">唸出翻譯</label><label><input type="checkbox" id="only">只聽中文</label><label><input type="checkbox" id="flip">面對面翻轉</label></div>
+ <button id="type" aria-expanded="false">打字</button><button id="share">QR code</button>
+ <label><input type="checkbox" id="auto">唸出來</label><input type="checkbox" id="only" hidden><label><input type="checkbox" id="flip">翻轉</label></div>
 </main>
 
 <style>
@@ -2543,7 +2542,9 @@ const P={
 let log=ls.get('log',[]), sample=null, tts=null, ready=false, ctl=null, rec=null, au=null, noAuto=false, noLive=false, conv=false, cid=0, tab=Object.keys(P)[0], last={zh:'',id:''};
 const cue=on=>$('cue-t').innerHTML=on?'講完了，按這裡停止<small lang="id">Tekan untuk berhenti</small>':'按這裡開始講話<small lang="id">Tekan untuk bicara</small>';
 const clean=t=>t.trim().replace(/^(譯文|翻譯|Terjemahan)\s*[:：]?\s*\n?/i,'').trim();
-const say=m=>$('msg').textContent=m;
+/* everyday states show on the button itself; only things the person must act on pop up */
+const calm=/^(正在|可以開始講了|翻好了|翻譯中|常用句|對話已停止|請說中文|Silakan)/;let gone1=0;
+const say=m=>{const e=$('msg');e.textContent=m;clearTimeout(gone1);e.classList.toggle('on',!!m&&!calm.test(m));if(!/後台|收音|連結|鍵盤/.test(m))gone1=setTimeout(()=>e.classList.remove('on'),7000)};
 const show=(l,t)=>{const o=$('o-'+l);o.textContent=t;o.classList.remove('idle');last[l]=t};
 
 /* speech out: the phone's own voice for that language, else text only */
@@ -2652,7 +2653,7 @@ if(!ls.get('v3')){if(f.scene==null||f.scene===SCENE||/^營建工地([\s、，,]*
  ls.set('v3',1);ls.set('f',f)}
 if(!ls.get('v5')){if(f.gloss!=null){const have=new Set(f.gloss.split('\n').map(x=>x.split('=')[0].trim()));f.gloss=[f.gloss.trimEnd(),...G3.slice(G2.length+1).split('\n').filter(x=>!have.has(x.split('=')[0]))].join('\n')}ls.set('v5',1);ls.set('f',f)}
 if(!ls.get('v4')){f.auto=false;ls.set('v4',1);ls.set('f',f)}
-$('scene').value=f.scene??S2;$('gloss').value=f.gloss??G3;$('t-id').value=f['t-id']??'';$('t-zh').value=f['t-zh']??'';$('auto').checked=f.auto??false;$('flip').checked=f.flip??false;$('only').checked=f.only??false;
+$('scene').value=f.scene??S2;$('gloss').value=f.gloss??G3;$('t-id').value=f['t-id']??'';$('t-zh').value=f['t-zh']??'';$('auto').checked=f.auto??false;$('flip').checked=f.flip??false;$('only').checked=false;
 const flip=()=>$('p-id').classList.toggle('flip',$('flip').checked);flip();
 addEventListener('input',()=>{save();flip()});
 q('[data-go]',b=>b.onclick=()=>go(b.dataset.go));
@@ -2661,7 +2662,7 @@ q('.mic',b=>{face(b,false);b.onclick=()=>listen(b)});
 for(const l of['zh','id'])$('t-'+l).onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();go(l)}};
 $('clr').onclick=()=>{const b=$('clr');if(b.dataset.a){log=[];ls.set('log',log);draw();b.textContent='全部清除';delete b.dataset.a}else{b.dataset.a=1;b.textContent='再按一次確定清除';setTimeout(()=>{b.textContent='全部清除';delete b.dataset.a},4000)}};
 draw();phrases();
-const typing=on=>{document.body.classList.toggle('typing',on);$('type').setAttribute('aria-expanded',on);$('type').textContent=on?'收起打字':'改用打字'};
+const typing=on=>{document.body.classList.toggle('typing',on);$('type').setAttribute('aria-expanded',on);$('type').textContent=on?'收起':'打字'};
 $('type').onclick=()=>typing(!document.body.classList.contains('typing'));if($('t-zh').value||$('t-id').value)typing(true);
 $('conv').onclick=()=>au?autoStop():conv?stopConv():noAuto?startConv('zh'):autoStart();
 for(const l of['zh','id'])$('o-'+l).onclick=()=>{if(conv)turn(l)};
