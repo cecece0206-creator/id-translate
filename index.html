@@ -86,7 +86,7 @@ body:not(.auto):not(.conv) #conv::after{animation:ring 2.2s ease-out infinite}@k
 <div id="tools"><span id="eng" hidden>目前用備用翻譯，準確度較低，重要的事請再確認</span>
  <a id="ext" href="#" target="_blank" rel="noopener" hidden>用瀏覽器開啟來說話</a><button id="cp" hidden>複製網址</button>
  <button id="type" aria-expanded="false">打字</button><button id="share">QR code</button>
- <label><input type="checkbox" id="auto">唸出來</label><input type="checkbox" id="only" hidden><label><input type="checkbox" id="flip">翻轉</label></div>
+ <input type="checkbox" id="auto" hidden><input type="checkbox" id="only" hidden><label><input type="checkbox" id="flip">翻轉</label></div>
 </main>
 
 <style>
@@ -2653,7 +2653,7 @@ if(!ls.get('v3')){if(f.scene==null||f.scene===SCENE||/^營建工地([\s、，,]*
  ls.set('v3',1);ls.set('f',f)}
 if(!ls.get('v5')){if(f.gloss!=null){const have=new Set(f.gloss.split('\n').map(x=>x.split('=')[0].trim()));f.gloss=[f.gloss.trimEnd(),...G3.slice(G2.length+1).split('\n').filter(x=>!have.has(x.split('=')[0]))].join('\n')}ls.set('v5',1);ls.set('f',f)}
 if(!ls.get('v4')){f.auto=false;ls.set('v4',1);ls.set('f',f)}
-$('scene').value=f.scene??S2;$('gloss').value=f.gloss??G3;$('t-id').value=f['t-id']??'';$('t-zh').value=f['t-zh']??'';$('auto').checked=f.auto??false;$('flip').checked=f.flip??false;$('only').checked=false;
+$('scene').value=f.scene??S2;$('gloss').value=f.gloss??G3;$('t-id').value=f['t-id']??'';$('t-zh').value=f['t-zh']??'';$('auto').checked=false;$('flip').checked=f.flip??false;$('only').checked=false;
 const flip=()=>$('p-id').classList.toggle('flip',$('flip').checked);flip();
 addEventListener('input',()=>{save();flip()});
 q('[data-go]',b=>b.onclick=()=>go(b.dataset.go));
