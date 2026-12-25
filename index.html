@@ -47,6 +47,8 @@ h2{font-size:24px;line-height:1.2;margin:0 0 14px;font-weight:900}
 .half.live{box-shadow:inset 0 0 0 8px #fff}.half#p-zh.live{box-shadow:inset 0 0 0 8px #1d1712}
 .conv .big{cursor:pointer}
 #ext{color:var(--yel);font-weight:700;min-height:44px;display:flex;align-items:center}
+#conv{--v:0%;position:relative;overflow:hidden}#conv::after{content:'';position:absolute;left:0;bottom:0;height:8px;width:var(--v);background:#b9152b}
+.auto .mic{display:none}.auto .big{align-items:flex-end}.big.long{font-size:clamp(20px,4.9vw,34px)}.auto #conv{background:var(--yel)}
 </style>
 <section class="half" id="p-id" lang="id"><div class="in">
  <div class="top"><b>Bahasa Indonesia</b><button data-say="id">Putar suara</button></div>
@@ -54,11 +56,11 @@ h2{font-size:24px;line-height:1.2;margin:0 0 14px;font-weight:900}
  <p class="chk" id="c-id"></p>
  <div class="row"><textarea id="t-id" aria-label="Ketik bahasa Indonesia" placeholder="Ketik di sini"></textarea><button class="mic" data-mic="id"></button><button data-go="id">Kirim</button></div>
 </div></section>
-<div id="bar"><div class="in"><button id="conv">開始即時對話 / Mulai bicara</button><span id="msg" role="status">按一次開始，之後兩個人輪流講就好</span>
+<div id="bar"><div class="in"><button id="conv">開始即時對話 / Mulai bicara</button><span id="msg" role="status">按一次開始，之後誰講都可以，想講多久都可以</span>
  <a id="ext" href="#" target="_blank" rel="noopener" hidden>用瀏覽器開啟來說話</a>
  <button id="share" style="background:transparent;border:2px solid #fff">給同事用</button><span id="eng" hidden style="flex:1 1 100%">目前用備用翻譯，準確度較低，重要的事請再確認</span>
  <button id="cp" hidden style="background:#fff;color:#1d1712">複製網址</button>
- <label><input type="checkbox" id="auto" checked>自動朗讀</label><label><input type="checkbox" id="flip">面對面（上半翻轉）</label></div></div>
+ <label><input type="checkbox" id="auto">朗讀翻譯（唸的時候不收音）</label><label><input type="checkbox" id="flip">面對面（上半翻轉）</label></div></div>
 <section class="half" id="p-zh"><div class="in">
  <p class="big idle" id="o-zh" aria-live="polite">對方說的話會用中文顯示在這裡</p>
  <p class="chk" id="c-zh"></p>
@@ -92,7 +94,7 @@ h2{font-size:24px;line-height:1.2;margin:0 0 14px;font-weight:900}
 .set p{margin:8px 0 0}
 </style>
 <section class="sec"><div class="in"><h2>讓翻譯更準：你們的工作用語</h2><div class="set">
- <div><label>工作場所和內容<textarea id="scene" style="height:190px"></textarea></label><p>寫得越具體，翻譯越會選對詞，例如今天只做種樹，就加上「今天：喬木種植、立支架」。</p><p>翻譯後，說話的人那一半會出現「對方看到的意思」。跟原意不同就換個說法再翻一次。遇到安全、薪資或合約的事，請再找仲介或通譯確認。</p><p>說的話會傳到 Google 翻譯，請不要講證件號碼、帳號或私人健康資料。</p></div>
+ <div><label>工作場所和內容<textarea id="scene" style="height:190px"></textarea></label><p>寫得越具體，翻譯越會選對詞，例如今天只做種樹，就加上「今天：喬木種植、立支架」。</p><p>翻譯後，說話的人那一半會出現「對方看到的意思」。跟原意不同就換個說法再翻一次。遇到安全、薪資或合約的事，請再找仲介或通譯確認。</p><p>開始對話後，有人講話時的錄音會傳到 Google 辨識和翻譯，請先告訴對方。免費版的內容 Google 可能用來改進產品，請不要講證件號碼、帳號或私人健康資料。</p></div>
  <label>用語表（每行一個：中文=印尼文）<textarea id="gloss" spellcheck="false"></textarea></label>
 </div></div></section>
 
@@ -2492,7 +2494,7 @@ const P={
 '出勤和生活':['zh',['明天早上八點上班。','Besok masuk kerja jam 8 pagi.'],['明天放假。','Besok libur.'],['今天需要加班，你可以嗎？','Hari ini ada lembur. Kamu bisa?'],['現在休息，下午一點回來。','Sekarang istirahat. Kembali jam 1 siang.'],['這個便當裡有豬肉。','Nasi kotak ini ada daging babinya.'],['薪水單請看一下，有問題跟我說。','Tolong lihat slip gajinya. Kalau ada pertanyaan, beri tahu saya.']],
 '受傷和不舒服':['zh',['你有受傷嗎？','Kamu terluka?'],['哪裡痛？用手指給我看。','Sakit di mana? Tunjuk dengan jari.'],['不要動，我叫救護車。','Jangan bergerak. Saya panggil ambulans.'],['我帶你去看醫生。','Saya antar kamu ke dokter.']],
 'Untuk pekerja（移工用）':['id',['我還沒聽懂，請慢慢再說一次。','Saya belum mengerti. Tolong ulangi pelan-pelan.'],['請示範給我看。','Tolong tunjukkan caranya.'],['做完了，接下來做什麼？','Sudah selesai. Selanjutnya apa?'],['這個工具壞了。','Alat ini rusak.'],['材料用完了。','Bahannya habis.'],['這裡很危險。','Di sini berbahaya.'],['救命！有人受傷了！','Tolong! Ada yang terluka!'],['我身體不舒服。','Saya tidak enak badan.'],['我可以休息一下嗎？','Boleh istirahat sebentar?'],['我可以去廁所嗎？','Boleh saya ke toilet?'],['我明天想請假。','Saya mau izin tidak masuk besok.'],['我想問薪水的事。','Saya mau tanya soal gaji.'],['請幫我聯絡仲介。','Tolong hubungi agensi saya.']]};
-let log=ls.get('log',[]), sample=null, tts=null, ready=false, ctl=null, rec=null, conv=false, cid=0, tab=Object.keys(P)[0], last={zh:'',id:''};
+let log=ls.get('log',[]), sample=null, tts=null, ready=false, ctl=null, rec=null, au=null, noAuto=false, noLive=false, conv=false, cid=0, tab=Object.keys(P)[0], last={zh:'',id:''};
 const say=m=>$('msg').textContent=m;
 const show=(l,t)=>{const o=$('o-'+l);o.textContent=t;o.classList.remove('idle');last[l]=t};
 
@@ -2517,10 +2519,10 @@ async function go(l){const t=$('t-'+l).value.trim();if(!t)return void $('t-'+l).
  armed='';clearTimeout(kt);ctl?.abort();const me=ctl=new AbortController(),o=other[l];prime();
  q('.chk',e=>e.textContent='');say('翻譯中… / Menerjemahkan…');
  let said=null;const cut=x=>x.split('###').map(s=>s.trim());
- try{const r=await sample(ask(l,t),{signal:me.signal,cache:false,modelTier:'default',onText:({text})=>{if(me!==ctl)return;const a=cut(text)[0].replace(/#+$/,'');if(a&&!/^Thinking/.test(a)){show(o,a);if(!said&&text.includes('###')&&$('auto').checked)said=speak(o,a)}}});
+ try{const r=await sample(ask(l,t),{signal:me.signal,cache:false,modelTier:'default',onText:({text})=>{if(me!==ctl)return;const a=cut(text)[0].replace(/#+$/,'');if(a&&!/^Thinking/.test(a)){show(o,a);if(!said&&text.includes('###')&&$('auto').checked)said=readOut(o,a)}}});
   if(me!==ctl)return;const [a,b,n]=cut(r.text);if(!a)throw{code:'empty'};
   show(o,a);$('c-'+l).textContent=b?(l==='zh'?'對方看到的意思：':'Artinya bagi dia: ')+b+(n?(l==='zh'?'\n注意：':'\nPerhatian: ')+n:''):'';
-  $('t-'+l).value='';save();add(l,t,a);if(!conv)say('翻好了 / Selesai');if($('auto').checked)await(said||speak(o,a));return 'ok'}
+  $('t-'+l).value='';save();add(l,t,a);if(!conv)say('翻好了 / Selesai');if($('auto').checked)await(said||readOut(o,a));return 'ok'}
  catch(e){if(me!==ctl||e?.name==='AbortError')return;
   const m=e?.code;say(m==='rate_limited'?'用量暫時到上限，請稍後再試。常用句仍可使用。':m==='network'?'連不上翻譯後台，請檢查網路 / Periksa internet':'沒有翻成功，請再說一次 / Coba ulangi');return m||'error'}
 }
@@ -2547,7 +2549,7 @@ const quiet=()=>say('沒有聽到聲音，請靠近一點再說一次 / Tidak te
 function listen(b){const l=b.dataset.mic;
  if(rec&&!conv){rec.stop();return}
  try{SS?.cancel();tts?.stop()?.catch?.(()=>{})}catch{}
- if(kb[l])return byKey(l);useDict?byDict(l,b):conv&&rec?.l===l?stopConv():startConv(l)}
+ if(!noAuto&&!kb[l])return au?autoStop():autoStart();if(kb[l])return byKey(l);useDict?byDict(l,b):conv&&rec?.l===l?stopConv():startConv(l)}
 /* hands-free conversation: listen, translate, read aloud, then listen to the other person */
 const live=l=>{for(const k of['zh','id']){$('p-'+k).classList.toggle('live',k===l);face(document.querySelector('[data-mic='+k+']'),k===l)}};
 const halt=()=>{cid++;ctl?.abort();ctl=null;const x=rec;rec=null;try{x?.kill?.()}catch{}try{SS?.cancel();tts?.stop()?.catch?.(()=>{})}catch{}live('');return cid};
@@ -2560,7 +2562,7 @@ function turn(l,empty=0){const id=halt(),T=$('t-'+l),r=new SR();let err='',timer
  rec={l,stop:()=>r.stop(),kill:()=>{clearTimeout(timer);r.onresult=r.onend=r.onerror=null;r.abort()}};
  r.lang=tag[l];r.interimResults=true;T.value='';live(l);
  say(l==='zh'?'請說中文。講完停一下，就換對方':'Silakan bicara. Berhenti sebentar, lalu giliran dia');
- r.onresult=e=>{if(id!==cid)return;T.value=[...e.results].map(x=>x[0].transcript).join('');heard=!!T.value.trim();clearTimeout(timer);if(heard)timer=setTimeout(()=>r.stop(),1100)};
+ r.onresult=e=>{if(id!==cid)return;T.value=[...e.results].map(x=>x[0].transcript).join('');heard=!!T.value.trim();clearTimeout(timer);if(heard)timer=setTimeout(()=>r.stop(),2500)};
  r.onerror=e=>err=e.error;
  r.onend=async()=>{clearTimeout(timer);if(id!==cid)return;rec=null;
   if(/not-allowed|service-not-allowed|audio-capture/.test(err)){conv=false;live('');paint();if(dict&&!phone){useDict=true;return say('請改按「說話」或「Bicara」')}return noMic()}
@@ -2572,7 +2574,7 @@ function turn(l,empty=0){const id=halt(),T=$('t-'+l),r=new SR();let err='',timer
   if(res==='rate_limited'||res==='not_granted'){conv=false;return paint()}
   setTimeout(()=>{if(id===cid)turn(l)},1200)};
  try{r.start()}catch{stopConv('麥克風沒有開起來，請再按一次開始')}}
-async function aloud(l,t,next){if(!conv)return speak(l,t);const id=halt();await speak(l,t);if(id===cid&&conv)turn(next)}
+async function aloud(l,t,next){if(au)return readOut(l,t);if(!conv)return speak(l,t);const id=halt();await speak(l,t);if(id===cid&&conv)turn(next)}
 function byDict(l,b){
  if(dict===null)return noMic();
  if(!dict)return say('麥克風正在準備，請過幾秒再按 / Tunggu sebentar');
@@ -2600,7 +2602,8 @@ const f=ls.get('f',{});
 if(!ls.get('v3')){if(f.scene==null||f.scene===SCENE||/^營建工地([\s、，,]*公共工程[\s、，,]*景觀工程)?$/.test(f.scene.trim()))f.scene=S2;
  if(f.gloss!=null){const have=new Set(f.gloss.split('\n').map(x=>x.split('=')[0].trim())),base=ls.get('v2')?G:OLD;f.gloss=[f.gloss.trimEnd(),...G2.slice(base.length+1).split('\n').filter(x=>!have.has(x.split('=')[0]))].join('\n')}
  ls.set('v3',1);ls.set('f',f)}
-$('scene').value=f.scene??S2;$('gloss').value=f.gloss??G2;$('t-id').value=f['t-id']??'';$('t-zh').value=f['t-zh']??'';$('auto').checked=f.auto??true;$('flip').checked=f.flip??false;
+if(!ls.get('v4')){f.auto=false;ls.set('v4',1);ls.set('f',f)}
+$('scene').value=f.scene??S2;$('gloss').value=f.gloss??G2;$('t-id').value=f['t-id']??'';$('t-zh').value=f['t-zh']??'';$('auto').checked=f.auto??false;$('flip').checked=f.flip??false;
 const flip=()=>$('p-id').classList.toggle('flip',$('flip').checked);flip();
 addEventListener('input',()=>{save();flip()});
 q('[data-go]',b=>b.onclick=()=>go(b.dataset.go));
@@ -2609,9 +2612,9 @@ q('.mic',b=>{face(b,false);b.onclick=()=>listen(b)});
 for(const l of['zh','id'])$('t-'+l).onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();go(l)}};
 $('clr').onclick=()=>{const b=$('clr');if(b.dataset.a){log=[];ls.set('log',log);draw();b.textContent='全部清除';delete b.dataset.a}else{b.dataset.a=1;b.textContent='再按一次確定清除';setTimeout(()=>{b.textContent='全部清除';delete b.dataset.a},4000)}};
 draw();phrases();
-$('conv').onclick=()=>conv?stopConv():startConv('zh');
+$('conv').onclick=()=>au?autoStop():conv?stopConv():noAuto?startConv('zh'):autoStart();
 for(const l of['zh','id'])$('o-'+l).onclick=()=>{if(conv)turn(l)};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&conv)stopConv()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(conv)stopConv();if(au)autoStop()}});
 $('cp').onclick=()=>navigator.clipboard.writeText($('ext').href).then(()=>say('已複製。請打開 Chrome 或 Safari，貼到網址列'),()=>say($('ext').href));
 /* the backend id comes in the link (#k=...), is remembered on this phone, and never sits in the page's code */
 {const k=(location.hash.match(/^#k=([\w-]{20,})$/)||[])[1];if(k){ls.set('key',k);history.replaceState(null,'',location.pathname)}}
@@ -2626,6 +2629,99 @@ $('share').onclick=async()=>{if(!key)return say('還沒連上後台，沒有連�
 $('dc').onclick=()=>$('dlg').close();
 $('dcopy').onclick=e=>navigator.clipboard.writeText(link()).then(()=>e.target.textContent='已複製',()=>e.target.textContent='請長按上面的連結複製');
 const use=async n=>n==='sample'?backend:null;
+const post=async(q,ms=30000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await(await fetch('https://script.google.com/macros/s/'+key+'/exec',{method:'POST',body:JSON.stringify(q),signal:c.signal})).json()}finally{clearTimeout(t)}};
+
+/* open-mic conversation: one stream, cut at pauses, never stops listening while a piece is being translated */
+const RATE=16000;
+function wav(parts){const n=parts.reduce((a,p)=>a+p.length,0),b=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt()));
+ w(0,'RIFF');b.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,RATE,true);b.setUint32(28,RATE*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,n*2,true);
+ let o=44;for(const p of parts)for(const x of p){b.setInt16(o,x,true);o+=2}
+ return new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.split(',')[1]);f.onerror=no;f.readAsDataURL(new Blob([b.buffer]))})}
+function status(){if(!au)return;if(au.live)return say(au.open?'正在聽，邊講邊翻，誰講都可以 / Silakan bicara':'可以開始講了，正在連線… / Boleh mulai bicara');say(au.busy?'翻譯中，可以繼續講 / Boleh terus bicara':'正在聽，誰講都可以 / Silakan bicara')}
+async function autoStart(){
+ if(!key)return say('還沒連上翻譯後台，請用完整連結或 QR code 開啟 / Buka lewat kode QR dari atasan');
+ if(!navigator.mediaDevices?.getUserMedia)return noMic();
+ const a=au={live:!noLive,ws:{},out:{},wait:[],parts:[],pre:[],seg:null,len:0,quiet:0,voiced:0,floor:.01,mute:0,busy:false,fails:0,tries:0,heardAt:Date.now(),run:{l:'',t:[],at:0},read:Promise.resolve(),
+  pan:{zh:{t:'',at:0},id:{t:'',at:0}},src:{zh:{t:'',at:0},id:{t:'',at:0}},echo:{zh:{t:'',at:0},id:{t:'',at:0}}};
+ document.body.classList.add('auto');$('conv').textContent='停止對話 / Selesai';say('正在開麥克風…');
+ const C=self.AudioContext||self.webkitAudioContext;a.ctx=new C();a.ctx.resume();prime();
+ if(a.live)connect(a);else post({warm:1}).catch(()=>{});
+ try{a.st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}})}
+ catch{if(au===a)autoStop();return noMic()}
+ if(au!==a)return a.st.getTracks().forEach(t=>t.stop());
+ a.node=a.ctx.createScriptProcessor(4096,1,1);a.src0=a.ctx.createMediaStreamSource(a.st);
+ a.node.onaudioprocess=e=>{if(au===a)feed(a,e.inputBuffer.getChannelData(0),a.ctx.sampleRate)};
+ a.src0.connect(a.node);a.node.connect(a.ctx.destination);
+ a.tick=setInterval(()=>settle(a),500);
+ navigator.wakeLock?.request('screen').then(w=>{au===a?a.lock=w:w.release()}).catch(()=>{});
+ status()}
+
+/* live interpreting: two streams to Google, one that writes Indonesian and one that writes Chinese */
+const LIVE='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=';
+async function connect(a){const gen=a.gen=(a.gen||0)+1,ok=()=>au===a&&a.gen===gen;a.open=false;
+ for(const w of Object.values(a.ws))try{w.onclose=null;w.close()}catch{}
+ const lost=()=>{if(!ok())return;a.open=false;if(++a.tries>3)return toPieces(a);setTimeout(()=>{if(ok())connect(a)},400*a.tries)};
+ let L;try{L=await post({live:1,...ask('','')},20000)}catch{return lost()}
+ if(!ok())return;if(!L.tokens)return L.error==='token'||L.error==='nokey'?toPieces(a):lost();
+ let n=0;for(const to of['id','zh']){const w=a.ws[to]=new WebSocket(LIVE+encodeURIComponent(L.tokens[to]));let up=false;
+  w.onopen=()=>w.send(JSON.stringify({setup:L.setups[to]}));w.onclose=lost;
+  w.onmessage=async m=>{let j;try{j=JSON.parse(typeof m.data==='string'?m.data:await m.data.text())}catch{return}if(!ok())return;
+   if(j.setupComplete&&!up){up=true;if(++n===2){a.open=true;for(const c of a.wait.splice(0))send(a,c);status()}return}
+   if(j.goAway)return connect(a);
+   const c=j.serverContent;if(!c)return;if(c.inputTranscription?.text)hear(a,to,c.inputTranscription.text);if(c.outputTranscription?.text)told(a,to,c.outputTranscription.text)}}}
+/* when live interpreting is unavailable, fall back to sentence-by-sentence on the same open mic */
+function toPieces(a){a.gen++;a.live=false;a.open=false;noLive=true;a.wait=[];for(const w of Object.values(a.ws))try{w.onclose=null;w.close()}catch{}
+ if(au===a)say('即時口譯暫時不能用，改成一句一句翻，會慢一點')}
+function send(a,pcm){const u=new Uint8Array(pcm.buffer);let q='';for(let i=0;i<u.length;i+=4096)q+=String.fromCharCode(...u.subarray(i,i+4096));
+ const m=JSON.stringify({realtimeInput:{audio:{data:btoa(q),mimeType:'audio/pcm;rate=16000'}}});for(const w of Object.values(a.ws))if(w.readyState===1)w.send(m)}
+const han=t=>(t.match(/[\u3400-\u9fff]/g)||[]).length, latin=t=>(t.match(/[A-Za-z]{2,}/g)||[]).length;
+const langOf=t=>han(t)>latin(t)?'zh':latin(t)?'id':'';
+const words=(l,t)=>l==='zh'?(t.match(/[\u3400-\u9fff]|\d+/g)||[]):(t.toLowerCase().match(/[a-z]+|\d+/g)||[]);
+const join=(p,t)=>/[A-Za-z0-9.,!?%]$/.test(p)&&/^[A-Za-z0-9]/.test(t)?p+' '+t:p+t;
+function put(x,t,gap){const n=Date.now();if(n-x.at>gap){x.t=''}x.t=join(x.t,t).replace(/  +/g,' ');x.at=n;return x.t}
+const tail=(t,n)=>t.length<=n?t:'…'+t.slice(-n).replace(/^[^\s，。！？,.!?]*[\s，。！？,.!?]/,'');
+/* what was said: the Indonesian stream listens to the Chinese speaker and the other way round */
+function hear(a,to,t){a.heardAt=Date.now();a.tries=0;const l=langOf(t)||a.said||'';if(!l)return;if(l===to){put(a.echo[l],t,6000);return}
+ a.said=l;const x=put(a.src[l],t,6000);$('c-'+l).textContent=(l==='zh'?'聽到：':'Terdengar: ')+tail(x,90)}
+function told(a,to,t){const l=langOf(t);if(l&&l!==to)return;const P=a.pan[to],w=words(to,t);
+ /* the stream sometimes repeats speech that is already in its own language: that is not a translation */
+ if(w.length){const h=[a.echo[to],a.src[to]].flatMap(S=>Date.now()-S.at<9000?words(to,S.t).slice(-60):[]);const hit=w.filter(x=>h.includes(x)).length/w.length;if(hit>=.6&&!(P.t&&Date.now()-P.at<1500&&w.length<3&&hit<1))return}
+ else if(!P.t||Date.now()-P.at>2500)return;
+ if(P.t&&Date.now()-P.at>5000)commit(a,to);
+ show(to,tail(put(P,t.trimStart()&&t,5000).trim(),170));$('o-'+to).classList.toggle('long',P.t.length>60)}
+function commit(a,to){const P=a.pan[to],l=other[to];if(!P.t.trim())return;const t=P.t.trim();P.t='';const S=a.src[l];add(l,S.t.trim()||'…',t);S.t='';if($('auto').checked)readOut(to,t)}
+function settle(a){if(au!==a)return;const n=Date.now();if(!a.live)return;for(const k of['id','zh'])if(a.pan[k].t&&n-a.pan[k].at>($('auto').checked?1800:5000))commit(a,k);
+ if(n-a.heardAt>300000)autoStop('五分鐘沒有人說話，已先停止。要繼續請按開始')}
+function autoStop(m='對話已停止。要繼續請按開始'){const a=au;if(!a)return;if(a.live)for(const k of['id','zh'])commit(a,k);else cut(a);au=null;clearInterval(a.tick);for(const w of Object.values(a.ws))try{w.onclose=null;w.close()}catch{}
+ try{a.node?.disconnect();a.src0?.disconnect();a.st?.getTracks().forEach(t=>t.stop());a.ctx?.close();a.lock?.release()}catch{}
+ document.body.classList.remove('auto');$('conv').style.removeProperty('--v');$('conv').textContent='開始即時對話 / Mulai bicara';say(m)}
+function feed(a,x,rate){const dt=x.length/rate;let q=0;for(const v of x)q+=v*v;const rms=Math.sqrt(q/x.length);
+ $('conv').style.setProperty('--v',Math.min(100,rms*600)+'%');
+ const k=rate/RATE,out=new Int16Array(Math.floor(x.length/k));for(let i=0;i<out.length;i++){let s=0,n=0;for(let j=Math.floor(i*k);j<Math.max(Math.floor(i*k)+1,(i+1)*k)&&j<x.length;j++){s+=x[j];n++}out[i]=Math.max(-1,Math.min(1,s/n))*32767}
+ if(a.live){if(a.mute)out.fill(0);if(a.open)send(a,out);else{a.wait.push(out);if(a.wait.length>120)a.wait.shift()}return}
+ if(a.mute){a.seg=null;a.pre=[];return}
+ const loud=rms>Math.max(.008,a.floor*2.6);
+ a.floor=rms<a.floor?a.floor*.7+rms*.3:Math.min(.08,a.floor*1.003);
+ if(loud){if(!a.seg){a.seg=a.pre;a.len=a.voiced=0}a.voiced+=dt;a.quiet=0}else a.quiet+=dt;
+ if(!a.seg){a.pre=[...a.pre,out].slice(-Math.ceil(.4/dt));return}
+ a.seg.push(out);a.len+=dt;
+ if(a.quiet>.8||(a.len>10&&a.quiet>.2)||a.len>18)cut(a)}
+function cut(a){const s=a.seg;a.seg=null;a.pre=[];if(s&&a.voiced>=.3){a.parts.push(s);pump(a)}}
+async function pump(a){if(a.busy||!a.parts.length)return;a.busy=true;if(au===a)status();
+ const take=[];let n=0;while(a.parts.length&&n<RATE*25){const p=a.parts.shift();take.push(...p);n+=p.reduce((x,y)=>x+y.length,0)}
+ try{const r=await post({a:await wav(take),...ask('','')});
+  if(r.error==='quota'||r.error==='nokey'){noAuto=true;a.parts=[];if(au===a)autoStop('今天的即時辨識額度用完了。再按開始會改用一人一句的備用模式');a.busy=false;return}
+  if(!r.turns)throw r;a.fails=0;if(!r.turns.length)a.floor=Math.min(.08,a.floor*1.4);
+  for(const t of r.turns)heard(a,t)}
+ catch(e){a.fails++;if(a.fails<4&&e?.error==='busy'||a.fails<2){a.parts.unshift(take);if(e?.error==='busy'){if(au===a)say('排隊翻譯中，請稍等 / Tunggu sebentar');await new Promise(r=>setTimeout(r,4000))}}else{a.fails=0;if(au===a)say('剛才那句沒翻到，請再說一次 / Tolong ulangi');a.busy=false;if(a.parts.length)pump(a);return}}
+ a.busy=false;if(a.parts.length)pump(a);else if(au===a)status()}
+function heard(a,t){const l=t.lang==='id'?'id':'zh',o=other[l],R=a.run,now=Date.now();if(!t.src||!t.out)return;
+ if(R.l!==l||now-R.at>15000){R.l=l;R.t=[];R.s=[]}R.at=now;R.t=[...R.t,t.out].slice(-3);R.s=[...R.s,t.src].slice(-3);
+ show(o,R.t.join(' '));$('c-'+o).textContent='';$('c-'+l).textContent=(l==='zh'?'聽到你說：':'Terdengar: ')+R.s.join(' ')+(t.note?(l==='zh'?'\n注意：':'\nPerhatian: ')+t.note:'');
+ add(l,t.src,t.out);if($('auto').checked)readOut(o,t.out)}
+/* the mic is ignored while the phone itself is talking, so it does not translate its own voice */
+function readOut(l,t){const a=au;if(!a)return speak(l,t);if(!a.live)cut(a);a.mute++;return a.read=a.read.then(()=>speak(l,t)).catch(()=>{}).then(()=>new Promise(r=>setTimeout(r,250))).then(()=>{a.mute--})}
+
 use('sample').then(s=>{sample=s;ready=true;if(!s)say('還沒連上翻譯後台，請用完整連結或 QR code 開啟 / Buka lewat kode QR dari atasan')});
 use('tts').then(t=>tts=t);
 use('permissions').then(async p=>{try{if(await p?.state('speech')==='unavailable'&&phone)noMic()}catch{}});
