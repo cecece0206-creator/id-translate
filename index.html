@@ -2641,8 +2641,8 @@ function status(){if(!au)return;if(au.live)return say(au.open?'正在聽，邊�
 async function autoStart(){
  if(!key)return say('還沒連上翻譯後台，請用完整連結或 QR code 開啟 / Buka lewat kode QR dari atasan');
  if(!navigator.mediaDevices?.getUserMedia)return noMic();
- const a=au={live:!noLive,ws:{},out:{},wait:[],parts:[],pre:[],seg:null,len:0,quiet:0,voiced:0,floor:.01,mute:0,busy:false,fails:0,tries:0,heardAt:Date.now(),run:{l:'',t:[],at:0},read:Promise.resolve(),
-  pan:{zh:{t:'',at:0},id:{t:'',at:0}},src:{zh:{t:'',at:0},id:{t:'',at:0}},echo:{zh:{t:'',at:0},id:{t:'',at:0}}};
+ const a=au={live:!noLive,ws:{},out:{},wait:[],parts:[],pre:[],seg:null,len:0,quiet:0,voiced:0,floor:.01,mute:0,busy:false,fails:0,tries:0,last:{},said:{zh:[],id:[]},due:{zh:[],id:[]},heardAt:Date.now(),run:{l:'',t:[],at:0},read:Promise.resolve(),
+  pan:{zh:{t:'',at:0,prev:'',pat:0},id:{t:'',at:0,prev:'',pat:0}},src:{zh:{t:'',at:0},id:{t:'',at:0}},echo:{zh:{t:'',at:0},id:{t:'',at:0}}};
  document.body.classList.add('auto');$('conv').textContent='停止對話 / Selesai';say('正在開麥克風…');
  const C=self.AudioContext||self.webkitAudioContext;a.ctx=new C();a.ctx.resume();prime();
  if(a.live)connect(a);else post({warm:1}).catch(()=>{});
@@ -2681,16 +2681,21 @@ const join=(p,t)=>/[A-Za-z0-9.,!?%]$/.test(p)&&/^[A-Za-z0-9]/.test(t)?p+' '+t:p+
 function put(x,t,gap){const n=Date.now();if(n-x.at>gap){x.t=''}x.t=join(x.t,t).replace(/  +/g,' ');x.at=n;return x.t}
 const tail=(t,n)=>t.length<=n?t:'…'+t.slice(-n).replace(/^[^\s，。！？,.!?]*[\s，。！？,.!?]/,'');
 /* what was said: the Indonesian stream listens to the Chinese speaker and the other way round */
-function hear(a,to,t){a.heardAt=Date.now();a.tries=0;const l=langOf(t)||a.said||'';if(!l)return;if(l===to){put(a.echo[l],t,6000);return}
- a.said=l;const x=put(a.src[l],t,6000);$('c-'+l).textContent=(l==='zh'?'聽到：':'Terdengar: ')+tail(x,90)}
-function told(a,to,t){const l=langOf(t);if(l&&l!==to)return;const P=a.pan[to],w=words(to,t);
- /* the stream sometimes repeats speech that is already in its own language: that is not a translation */
- if(w.length){const h=[a.echo[to],a.src[to]].flatMap(S=>Date.now()-S.at<9000?words(to,S.t).slice(-60):[]);const hit=w.filter(x=>h.includes(x)).length/w.length;if(hit>=.6&&!(P.t&&Date.now()-P.at<1500&&w.length<3&&hit<1))return}
- else if(!P.t||Date.now()-P.at>2500)return;
- if(P.t&&Date.now()-P.at>5000)commit(a,to);
- show(to,tail(put(P,t.trimStart()&&t,5000).trim(),170));$('o-'+to).classList.toggle('long',P.t.length>60)}
-function commit(a,to){const P=a.pan[to],l=other[to];if(!P.t.trim())return;const t=P.t.trim();P.t='';const S=a.src[l];add(l,S.t.trim()||'…',t);S.t='';if($('auto').checked)readOut(to,t)}
-function settle(a){if(au!==a)return;const n=Date.now();if(!a.live)return;for(const k of['id','zh'])if(a.pan[k].t&&n-a.pan[k].at>($('auto').checked?1800:5000))commit(a,k);
+function hear(a,to,t){const n=a.heardAt=Date.now();a.tries=0;const l=langOf(t)||a.last[to]||'';if(!l)return;a.last[to]=l;if(l===to){put(a.echo[l],t,6000);return}
+ a.said[l].push({t,at:n});a.due[l].push({t,at:n});const x=put(a.src[l],t,6000);$('c-'+l).textContent=(l==='zh'?'聽到：':'Terdengar: ')+tail(x,90)}
+function told(a,to,t){const l=langOf(t),o=other[to],P=a.pan[to],n=Date.now();if(l&&l!==to)return;const w=words(to,t);
+ /* the stream also repeats speech that is already in its own language: that is not a translation */
+ if(a.last[to]===to&&w.length){const h=n-a.echo[to].at<9000?words(to,a.echo[to].t).slice(-60):[];if(w.filter(x=>h.includes(x)).length/w.length>=.5)return}
+ if(!w.length&&(!P.t||n-P.at>2500))return;
+ a.due[o]=a.due[o].filter(x=>n-x.at<1200);write(a,to,t)}
+function write(a,to,t){const P=a.pan[to],n=Date.now();if(P.t&&(n-P.at>2200||a.pan[other[to]].at>P.at+600))commit(a,to);
+ put(P,P.t?t:t.trimStart(),1e9);const full=(P.prev&&n-P.pat<15000?P.prev+'\n':'')+P.t;show(to,tail(full,190).trim());$('o-'+to).classList.toggle('long',full.length>60)}
+function commit(a,to){const P=a.pan[to],l=other[to],t=P.t.trim();if(!t)return;P.t='';P.prev=t;P.pat=P.at;
+ const S=a.said[l].filter(x=>x.at<=P.at).reduce((p,x)=>join(p,x.t),'').trim();a.said[l]=a.said[l].filter(x=>x.at>P.at);add(l,S||'…',t);if($('auto').checked)readOut(to,t)}
+/* heard but never translated: translate that text the ordinary way */
+async function rescue(a,l){const c=a.due[l];if(!c.length||Date.now()-c[c.length-1].at<3000)return;a.due[l]=[];const t=c.reduce((p,x)=>join(p,x.t),'').trim();
+ if(l==='zh'?han(t)<3:words('id',t).length<2)return;try{const r=await post(ask(l,t));const x=(r.text||'').split('###')[0].trim();if(x&&(au===a||!au))write(a,other[l],x)}catch{}}
+function settle(a){if(au!==a)return;const n=Date.now();if(!a.live)return;for(const k of['id','zh']){if(a.pan[k].t&&n-a.pan[k].at>2500)commit(a,k);rescue(a,k)}
  if(n-a.heardAt>300000)autoStop('五分鐘沒有人說話，已先停止。要繼續請按開始')}
 function autoStop(m='對話已停止。要繼續請按開始'){const a=au;if(!a)return;if(a.live)for(const k of['id','zh'])commit(a,k);else cut(a);au=null;clearInterval(a.tick);for(const w of Object.values(a.ws))try{w.onclose=null;w.close()}catch{}
  try{a.node?.disconnect();a.src0?.disconnect();a.st?.getTracks().forEach(t=>t.stop());a.ctx?.close();a.lock?.release()}catch{}
