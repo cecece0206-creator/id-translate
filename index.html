@@ -2641,8 +2641,7 @@ function status(){if(!au)return;if(au.live)return say(au.open?'正在聽，邊�
 async function autoStart(){
  if(!key)return say('還沒連上翻譯後台，請用完整連結或 QR code 開啟 / Buka lewat kode QR dari atasan');
  if(!navigator.mediaDevices?.getUserMedia)return noMic();
- const a=au={live:!noLive,ws:{},out:{},wait:[],parts:[],pre:[],seg:null,len:0,quiet:0,voiced:0,floor:.01,mute:0,busy:false,fails:0,tries:0,last:{},said:{zh:[],id:[]},due:{zh:[],id:[]},heardAt:Date.now(),run:{l:'',t:[],at:0},read:Promise.resolve(),
-  pan:{zh:{t:'',at:0,prev:'',pat:0},id:{t:'',at:0,prev:'',pat:0}},src:{zh:{t:'',at:0},id:{t:'',at:0}},echo:{zh:{t:'',at:0},id:{t:'',at:0}}};
+ const a=au={live:!noLive,ws:{},out:{},wait:[],parts:[],pre:[],seg:null,len:0,quiet:0,voiced:0,floor:.01,mute:0,busy:false,fails:0,tries:0,last:{},cur:{},all:[],heardAt:Date.now(),run:{l:'',t:[],at:0},read:Promise.resolve()};
  document.body.classList.add('auto');$('conv').textContent='停止對話 / Selesai';say('正在開麥克風…');
  const C=self.AudioContext||self.webkitAudioContext;a.ctx=new C();a.ctx.resume();prime();
  if(a.live)connect(a);else post({warm:1}).catch(()=>{});
@@ -2678,26 +2677,32 @@ const han=t=>(t.match(/[\u3400-\u9fff]/g)||[]).length, latin=t=>(t.match(/[A-Za-
 const langOf=t=>han(t)>latin(t)?'zh':latin(t)?'id':'';
 const words=(l,t)=>l==='zh'?(t.match(/[\u3400-\u9fff]|\d+/g)||[]):(t.toLowerCase().match(/[a-z]+|\d+/g)||[]);
 const join=(p,t)=>/[A-Za-z0-9.,!?%]$/.test(p)&&/^[A-Za-z0-9]/.test(t)?p+' '+t:p+t;
-function put(x,t,gap){const n=Date.now();if(n-x.at>gap){x.t=''}x.t=join(x.t,t).replace(/  +/g,' ');x.at=n;return x.t}
 const tail=(t,n)=>t.length<=n?t:'…'+t.slice(-n).replace(/^[^\s，。！？,.!?]*[\s，。！？,.!?]/,'');
-/* what was said: the Indonesian stream listens to the Chinese speaker and the other way round */
-function hear(a,to,t){const n=a.heardAt=Date.now();a.tries=0;const l=langOf(t)||a.last[to]||'';if(!l)return;a.last[to]=l;if(l===to){put(a.echo[l],t,6000);return}
- a.said[l].push({t,at:n});a.due[l].push({t,at:n});const x=put(a.src[l],t,6000);$('c-'+l).textContent=(l==='zh'?'聽到：':'Terdengar: ')+tail(x,90)}
-function told(a,to,t){const l=langOf(t),o=other[to],P=a.pan[to],n=Date.now();if(l&&l!==to)return;const w=words(to,t);
+/* one utterance = what one person says before a pause or before the other person speaks.
+   out: live draft from the streams; fin: the whole sentence translated again once it is finished */
+function utter(a,l){const n=Date.now(),o=a.cur[other[l]];let u=a.cur[l];
+ if(u&&(n-u.at>1600||(u.s[other[l]]||'').length>220)){close(a,u);u=null}
+ if(!u){if(o)close(a,o);u=a.cur[l]={l,s:{zh:'',id:''},out:'',fin:'',at:n};a.all.push(u);if(a.all.length>40)a.all.shift()}
+ u.at=n;return u}
+function hear(a,to,t){a.heardAt=Date.now();a.tries=0;const l=langOf(t)||a.last[to]||'';if(!l)return;a.last[to]=l;
+ /* the two streams hear the same words a moment apart: a late piece still belongs to the sentence just closed */
+ const c=a.cur[l],p=a.all.filter(u=>u.l===l).pop();const u=!c&&p&&Date.now()-p.at<700?p:utter(a,l);
+ u.s[to]=join(u.s[to],t).replace(/  +/g,' ');if(to!==l)$('c-'+l).textContent=(l==='zh'?'聽到：':'Terdengar: ')+tail(u.s[to].trim(),90)}
+function told(a,to,t){const l=langOf(t);if(l&&l!==to)return;const w=words(to,t),n=Date.now();
  /* the stream also repeats speech that is already in its own language: that is not a translation */
- if(a.last[to]===to&&w.length){const h=n-a.echo[to].at<9000?words(to,a.echo[to].t).slice(-60):[];if(w.filter(x=>h.includes(x)).length/w.length>=.5)return}
- if(!w.length&&(!P.t||n-P.at>2500))return;
- a.due[o]=a.due[o].filter(x=>n-x.at<1200);write(a,to,t)}
-function write(a,to,t){const P=a.pan[to],n=Date.now();if(P.t&&(n-P.at>2200||a.pan[other[to]].at>P.at+600))commit(a,to);
- put(P,P.t?t:t.trimStart(),1e9);const full=(P.prev&&n-P.pat<15000?P.prev+'\n':'')+P.t;show(to,tail(full,190).trim());$('o-'+to).classList.toggle('long',full.length>60)}
-function commit(a,to){const P=a.pan[to],l=other[to],t=P.t.trim();if(!t)return;P.t='';P.prev=t;P.pat=P.at;
- const S=a.said[l].filter(x=>x.at<=P.at).reduce((p,x)=>join(p,x.t),'').trim();a.said[l]=a.said[l].filter(x=>x.at>P.at);add(l,S||'…',t);if($('auto').checked)readOut(to,t)}
-/* heard but never translated: translate that text the ordinary way */
-async function rescue(a,l){const c=a.due[l];if(!c.length||Date.now()-c[c.length-1].at<3000)return;a.due[l]=[];const t=c.reduce((p,x)=>join(p,x.t),'').trim();
- if(l==='zh'?han(t)<3:words('id',t).length<2)return;try{const r=await post(ask(l,t));const x=(r.text||'').split('###')[0].trim();if(x&&(au===a||!au))write(a,other[l],x)}catch{}}
-function settle(a){if(au!==a)return;const n=Date.now();if(!a.live)return;for(const k of['id','zh']){if(a.pan[k].t&&n-a.pan[k].at>2500)commit(a,k);rescue(a,k)}
+ if(a.last[to]===to&&w.length){const e=a.all.filter(u=>u.l===to).pop(),h=e&&n-e.at<9000?words(to,e.s[to]).slice(-60):[];if(w.filter(x=>h.includes(x)).length/w.length>=.5)return}
+ const u=a.all.filter(u=>u.l===other[to]).pop();if(!u||u.fin||n-u.at>6000||(!w.length&&!u.out))return;u.out=join(u.out,t).replace(/  +/g,' ');paintPanel(a,to)}
+function paintPanel(a,to){const n=Date.now(),L=a.all.filter(u=>u.l!==to&&(u.fin||u.out).trim());const full=L.slice(-3).filter((u,i,x)=>i===x.length-1||n-u.at<25000).map(u=>(u.fin||u.out).trim()).join('\n');
+ if(!full)return;show(to,tail(full,200));$('o-'+to).classList.toggle('long',full.length>60)}
+function close(a,u){if(u.closed)return;u.closed=true;if(a.cur[u.l]===u)a.cur[u.l]=null;setTimeout(()=>finish(a,u),700)}
+async function finish(a,u){const l=u.l,to=other[l],src=(u.s[to]||u.s[l]).trim(),alt=u.s[l].trim();if(!src)return;
+ if(!(u.out.trim()&&(l==='zh'?han(src)<3:words('id',src).length<2)))try{const q=ask(l,src);if(alt&&alt!==src)q.ctx+='\n（下面<原文>這一句的另一個語音辨識版本，供判斷聽錯的字：'+alt+'）';
+  const r=await post(q,15000),x=(r.text||'').split('###')[0].trim();if(x&&langOf(x)!==l&&(r.engine==='gemini'||!u.out.trim()))u.fin=x}catch{}
+ const t=(u.fin||u.out).trim();if(!t){if(au===a)say('有一句沒翻到，請再說一次 / Tolong ulangi');return}
+ if(au===a||!au)paintPanel(a,to);add(l,src,t);if($('auto').checked)readOut(to,t)}
+function settle(a){if(au!==a||!a.live)return;const n=Date.now();for(const k of['id','zh']){const u=a.cur[k];if(u&&n-u.at>1600)close(a,u)}
  if(n-a.heardAt>300000)autoStop('五分鐘沒有人說話，已先停止。要繼續請按開始')}
-function autoStop(m='對話已停止。要繼續請按開始'){const a=au;if(!a)return;if(a.live)for(const k of['id','zh'])commit(a,k);else cut(a);au=null;clearInterval(a.tick);for(const w of Object.values(a.ws))try{w.onclose=null;w.close()}catch{}
+function autoStop(m='對話已停止。要繼續請按開始'){const a=au;if(!a)return;if(a.live)for(const k of['id','zh']){if(a.cur[k])close(a,a.cur[k])}else cut(a);au=null;clearInterval(a.tick);for(const w of Object.values(a.ws))try{w.onclose=null;w.close()}catch{}
  try{a.node?.disconnect();a.src0?.disconnect();a.st?.getTracks().forEach(t=>t.stop());a.ctx?.close();a.lock?.release()}catch{}
  document.body.classList.remove('auto');$('conv').style.removeProperty('--v');$('conv').textContent='開始即時對話 / Mulai bicara';say(m)}
 function feed(a,x,rate){const dt=x.length/rate;let q=0;for(const v of x)q+=v*v;const rms=Math.sqrt(q/x.length);
